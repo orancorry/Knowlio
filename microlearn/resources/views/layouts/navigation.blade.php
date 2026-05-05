@@ -15,8 +15,17 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                </div>
-            </div>
+
+                 @if (auth()->user()->role === 'student')
+        <x-nav-link :href="route('following.students')" :active="request()->routeIs('following.*')">
+            Following
+        </x-nav-link>
+
+        <x-nav-link :href="route('shares.index')" :active="request()->routeIs('shares.index')">
+            Shared With Me
+        </x-nav-link>
+    @endif
+</div>
 
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ml-6">
@@ -34,6 +43,13 @@
                     </x-slot>
 
                     <x-slot name="content">
+                        <x-dropdown-link :href="route('profile.show')">
+                     {{ __('My Profile') }}
+                        </x-dropdown-link>
+
+                        <x-dropdown-link :href="route('profile.edit')">
+                     {{ __('Edit Profile') }}
+                         </x-dropdown-link>
                         <!-- Authentication -->
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
@@ -66,7 +82,17 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
-        </div>
+        
+             @if (auth()->user()->role === 'student')
+        <x-responsive-nav-link :href="route('following.students')" :active="request()->routeIs('following.*')">
+            Following
+        </x-responsive-nav-link>
+
+        <x-responsive-nav-link :href="route('shares.index')" :active="request()->routeIs('shares.index')">
+            Shared With Me
+        </x-responsive-nav-link>
+    @endif
+</div>
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200">
@@ -76,6 +102,14 @@
             </div>
 
             <div class="mt-3 space-y-1">
+                 <x-responsive-nav-link :href="route('profile.show')" :active="request()->routeIs('profile.show')">
+                     {{ __('My Profile') }}
+                 </x-responsive-nav-link>
+
+                 <x-responsive-nav-link :href="route('profile.edit')" :active="request()->routeIs('profile.edit')">
+                     {{ __('Edit Profile') }}
+                 </x-responsive-nav-link>
+            
                 <!-- Authentication -->
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
