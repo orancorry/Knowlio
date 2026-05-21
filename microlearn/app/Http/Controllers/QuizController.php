@@ -42,6 +42,13 @@ class QuizController extends Controller
     return view('educator.quizzes.index', compact('quizzes', 'categories'));
 }
 
+        public function create()
+    {
+    $categories = Category::orderBy('name')->get();
+
+    return view('educator.quizzes.create', compact('categories'));
+    }   
+
     public function show(Quiz $quiz)
     {
         // Ensure educators can only manage quizzes they created.
